@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: docente-ia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: docente_ia
+      POSTGRES_USER: docente
+      POSTGRES_PASSWORD: docente123
+    ports:
+      - "5433:5432"
+    volumes:
+      - docente_ia_data:/var/lib/postgresql/data
+
+volumes:
+  docente_ia_data:
