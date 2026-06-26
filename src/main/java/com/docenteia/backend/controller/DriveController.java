@@ -12,6 +12,7 @@ import com.google.api.services.drive.model.File;
 import java.util.List;
 import java.util.Map;
 
+
 @RestController
 @RequestMapping("/api/drive")
 public class DriveController {
@@ -21,6 +22,8 @@ public class DriveController {
     private final com.docenteia.backend.service.GeminiService geminiService;
     private final com.docenteia.backend.repository.TrabajoRepository trabajoRepo;
     private final com.docenteia.backend.repository.CursoRepository cursoRepo;
+    @org.springframework.beans.factory.annotation.Value("${app.frontend.url}")
+    private String frontendUrl;
 
     public DriveController(DriveService driveService, UsuarioRepository usuarioRepo,
                            com.docenteia.backend.service.GeminiService geminiService,
@@ -63,9 +66,9 @@ public class DriveController {
             usuarioRepo.save(usuario);
 
             // Redirige de vuelta al frontend (a la pantalla de Drive)
-            return new RedirectView("http://localhost:5173/drive?conectado=true");
+            return new RedirectView(frontendUrl + "/drive?conectado=true");
         } catch (Exception e) {
-            return new RedirectView("http://localhost:5173/drive?error=true");
+            return new RedirectView(frontendUrl + "/drive?error=true");
         }
     }
 
