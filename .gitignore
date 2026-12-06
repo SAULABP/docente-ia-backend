@@ -14,4 +14,4 @@ target/
 *.env
 
 ### Logs ###
-*.log
+*.log*.xlsx
